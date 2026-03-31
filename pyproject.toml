@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kex"
+version = "0.5.0"
+description = "macOS-friendly KeePass helper with a local session daemon"
+requires-python = ">=3.11"
+dependencies = [
+  "pykeepass>=4.1.0",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.scripts]
+kex = "kex.cli:main"
+
+[tool.setuptools]
+packages = ["kex"]

@@ -1,0 +1,33 @@
+# Create repo-local database config
+cat > .kex.toml <<'EOF'
+database = "./secrets.kdbx"
+EOF
+
+# Create global config
+mkdir -p ~/.config/kex
+cat > ~/.config/kex/config.toml <<'EOF'
+session_timeout = 900
+prompt_mode = "auto"
+state_dir = "$HOME/Library/Application Support/kex"
+EOF
+
+# Create a new database
+kex init
+
+# Add a text secret
+kex add demo-secret
+
+# Read a text secret
+kex get-text demo-secret
+
+# Pack an SSH keypair into the special ssh group
+kex ssh-pack ~/.ssh/id_ed25519 --name bootstrap-root
+
+# Unpack the SSH keypair into ~/.ssh with correct permissions
+kex ssh-unpack bootstrap-root
+
+# Remove the unpacked SSH files again
+kex ssh-remove bootstrap-root
+
+# Run tests
+nix run .#tests
