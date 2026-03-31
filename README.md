@@ -2,7 +2,7 @@
 
 `kex` is a small CLI for storing secrets in Git as an encrypted KeePass database (`.kdbx`).
 
-It was written for a Nix / NixOS workflow, especially for use with Colmena.
+I created this tool for my personal Nix / NixOS workflow, especially for use with [Colmena](https://github.com/zhaofengli/colmena).
 
 Compared to tools like `git-crypt`, `transcrypt`, or `sops`, the main difference is that the encrypted data is just a normal KeePass database. That means you can use **KeePassXC** as a GUI to inspect or edit secrets when needed.
 
